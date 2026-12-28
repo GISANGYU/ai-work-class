@@ -127,6 +127,25 @@ details > summary + * { margin-top: 0; }
 .flow li { margin: 0; background: #3a3a3c; border-radius: 18px; padding: 20px; font-size: 15px; line-height: 1.5; color: #ddd; }
 .flow b { display: block; color: #fff; font-size: 17px; margin-bottom: 4px; }
 
+/* 구조도 */
+.org { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; }
+.node { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; text-align: center; }
+.node small { display: block; font-size: 14px; color: var(--ink-48); }
+.node b { display: block; font-size: 21px; font-weight: 600; line-height: 1.4; }
+.node span { display: block; font-size: 15px; line-height: 1.45; color: var(--ink-80); text-wrap: balance; }
+.node.me { grid-column: 1 / -1; justify-self: center; width: min(340px, 100%); background: var(--blue); border-color: var(--blue); }
+.node.me * { color: #fff; }
+.node.sec { grid-column: 1 / 4; justify-self: center; width: min(400px, 100%); padding: 18px 16px; }
+.org .node.sec { background: var(--ink); border-color: var(--ink); }
+.node.sec * { color: #fff; }
+.node.ext { grid-column: 4; border-style: dashed; border-color: #86868b; }
+.wire { display: block; width: 100%; height: 40px; }
+.wire path { fill: none; stroke: #86868b; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.w1 { grid-column: 1 / -1; }
+.w2 { grid-column: 1 / 4; }
+.node.st:nth-of-type(4) { grid-column: 1; }
+.node.base { grid-column: 1 / -1; margin-top: 24px; background: #e8e8ed; border-color: #e8e8ed; }
+
 .pager { display: flex; justify-content: space-between; gap: 16px; padding: 48px 40px 80px; max-width: 940px; margin: 0 auto; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 99px; padding: 10px 22px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 60; }
 .toast.on { opacity: 1; }
@@ -143,6 +162,12 @@ details > summary + * { margin-top: 0; }
   .in > h2 { font-size: 28px; }
   .big { font-size: 22px; }
   .steps > li { padding-left: 52px; }
+  .org { grid-template-columns: 1fr; row-gap: 12px; }
+  .org .node { grid-column: 1; width: 100%; padding: 16px; }
+  .org .node.st { width: auto; margin-left: 32px; }
+  .org .node.ext { order: 1; }
+  .org .node.base { order: 2; margin-top: 0; }
+  .wire { display: none; }
   th, td { padding: 12px 14px; }
   .pager { padding: 32px 20px 64px; }
 }
